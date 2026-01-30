@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Pour Quentin ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+            font-family: 'Arial', sans-serif;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 500px;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+            border: 3px solid #ff4d6d;
+            margin: 10px;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            line-height: 1.3;
+        }
+
+        .name {
+            color: #d63384;
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: block;
+            margin: 10px 0;
+            text-shadow: 2px 2px 4px rgba(214, 51, 132, 0.2);
+        }
+
+        .question {
+            font-size: 1.6rem;
+            color: #d63384;
+            margin-bottom: 40px;
+            font-weight: bold;
+            line-height: 1.4;
+            padding: 0 10px;
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            margin-top: 20px;
+            position: relative;
+            min-height: 250px;
+            width: 100%;
+        }
+
+        .btn {
+            padding: 20px 40px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 280px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .btn-yes {
+            background: linear-gradient(145deg, #ff4d6d, #ff3355);
+            color: white;
+        }
+
+        .btn-yes:active {
+            transform: scale(0.98);
+            background: linear-gradient(145deg, #ff3355, #ff4d6d);
+        }
+
+        .btn-no {
+            background: linear-gradient(145deg, #6c757d, #5a6268);
+            color: white;
+            position: absolute;
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .btn-no:active {
+            transform: scale(0.98) translateX(-50%);
+        }
+
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 22px;
+            opacity: 0.7;
+            animation: float 6s infinite linear;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .message {
+            display: none;
+            margin-top: 40px;
+            padding: 25px 20px;
+            background-color: #fff0f3;
+            border-radius: 20px;
+            border: 2px dashed #ff4d6d;
+            color: #d63384;
+            font-size: 1.6rem;
+            font-weight: bold;
+            animation: fadeIn 1s ease;
+            line-height: 1.4;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: white;
+            text-align: center;
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            padding: 0 20px;
+        }
+
+        .counter {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #ff4d6d;
+            font-weight: bold;
+            background-color: #fff0f3;
+            padding: 12px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.2);
+        }
+
+        .instructions {
+            margin-top: 15px;
+            font-size: 1rem;
+            color: #666;
+            font-style: italic;
+            padding: 0 20px;
+        }
+
+        /* Animation pour le bouton qui bouge */
+        @keyframes escapeMobile {
+            0% { transform: translate(-50%, 0); }
+            25% { transform: translate(calc(-50% + 60px), -40px); }
+            50% { transform: translate(calc(-50% - 50px), 30px); }
+            75% { transform: translate(calc(-50% + 40px), -50px); }
+            100% { transform: translate(-50%, 0); }
+        }
+
+        .escaping {
+            animation: escapeMobile 0.7s ease;
+        }
+
+        /* Animation de pulse pour le bouton OUI */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Styles spécifiques pour les très petits écrans */
+        @media (max-width: 400px) {
+            h1 { font-size: 1.9rem; }
+            .name { font-size: 2.2rem; }
+            .question { font-size: 1.4rem; }
+            .btn { font-size: 1.6rem; padding: 18px 35px; }
+            .message { font-size: 1.4rem; }
+            .container { padding: 25px 15px; }
+        }
+
+        /* Styles pour orientation paysage sur mobile */
+        @media (max-height: 600px) and (orientation: landscape) {
+            .container {
+                max-width: 90%;
+                padding: 20px;
+                margin: 5px;
+            }
+            
+            .buttons-container {
+                min-height: 200px;
+            }
+            
+            .btn-no {
+                top: 100px;
+            }
+        }
+
+        /* Empêcher le zoom sur iOS lors du double tap */
+        button, input, select, textarea {
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts-container"></div>
+
+    <div class="container">
+        <h1>
+            <i class="fas fa-heart"></i><br>
+            <span class="name">Quentin</span><br>
+            veux-tu être mon valentin?
+        </h1>
+        
+        <div class="buttons-container">
+            <button class="btn btn-yes pulse" id="yesButton">
+                <i class="fas fa-heart"></i> OUI <i class="fas fa-heart"></i>
+            </button>
+            <button class="btn btn-no" id="noButton">
+                <i class="fas fa-times-circle"></i> NON <i class="fas fa-times-circle"></i>
+            </button>
+        </div>
+        
+        <div class="counter">
+            Tentatives sur "NON" : <span id="attemptCount">0</span>
+        </div>
+        
+        <div class="instructions">
+            Essayez de cliquer sur "NON"... si vous y arrivez !
+        </div>
+        
+        <div class="message" id="successMessage">
+            <i class="fas fa-heart"></i> Hourra ! Tu as dit OUI ! <i class="fas fa-heart"></i><br><br>
+            Je savais que tu accepterais !<br>
+            Joyeuse Saint-Valentin Quentin ! ❤️
+        </div>
+    </div>
+    
+    <div class="footer">
+        Fait avec <i class="fas fa-heart" style="color: #ff4d6d;"></i> pour la Saint-Valentin
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const yesButton = document.getElementById('yesButton');
+            const noButton = document.getElementById('noButton');
+            const successMessage = document.getElementById('successMessage');
+            const heartsContainer = document.getElementById('hearts-container');
+            const attemptCountElement = document.getElementById('attemptCount');
+            
+            let attemptCount = 0;
+            let isEscaping = false;
+            let isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            
+            // Créer des cœurs flottants optimisés pour mobile
+            function createHearts() {
+                const heartCount = isMobile ? 15 : 25;
+                
+                for (let i = 0; i < heartCount; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('heart');
+                        heart.innerHTML = '<i class="fas fa-heart"></i>';
+                        
+                        // Position aléatoire
+                        const left = Math.random() * 100;
+                        const animationDuration = 4 + Math.random() * 8;
+                        const fontSize = isMobile ? 18 + Math.random() * 20 : 20 + Math.random() * 30;
+                        
+                        heart.style.left = `${left}%`;
+                        heart.style.fontSize = `${fontSize}px`;
+                        heart.style.animationDuration = `${animationDuration}s`;
+                        heart.style.animationDelay = `${Math.random() * 3}s`;
+                        
+                        heartsContainer.appendChild(heart);
+                        
+                        // Supprimer le cœur après l'animation pour optimiser les performances
+                        setTimeout(() => {
+                            if (heart.parentNode === heartsContainer) {
+                                heartsContainer.removeChild(heart);
+                            }
+                        }, animationDuration * 1000);
+                    }, i * 300);
+                }
+            }
+            
+            // Faire bouger le bouton "NON" de manière aléatoire
+            function moveNoButton(event) {
+                if (isEscaping) return;
+                
+                // Empêcher le comportement par défaut sur mobile
+                if (event) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+                
+                isEscaping = true;
+                noButton.classList.add('escaping');
+                
+                // Position aléatoire dans le conteneur
+                const container = document.querySelector('.buttons-container');
+                const containerRect = container.getBoundingClientRect();
+                
+                // Calculer les nouvelles limites en fonction de la taille de l'écran
+                const maxX = containerRect.width - noButton.offsetWidth;
+                const maxY = containerRect.height - noButton.offsetHeight;
+                
+                // S'assurer que les valeurs ne sont pas négatives
+                const safeMaxX = Math.max(0, maxX);
+                const safeMaxY = Math.max(0, maxY);
+                
+                // Nouvelle position aléatoire
+                const newX = Math.random() * safeMaxX;
+                const newY = Math.random() * safeMaxY;
+                
+                noButton.style.left = `${newX}px`;
+                noButton.style.top = `${newY}px`;
+                
+                // Incrémenter le compteur
+                attemptCount++;
+                attemptCountElement.textContent = attemptCount;
+                
+                // Arrêter l'animation après un certain temps
+                setTimeout(() => {
+                    noButton.classList.remove('escaping');
+                    isEscaping = false;
+                }, 700);
+                
+                // Messages après plusieurs tentatives
+                if (attemptCount === 5) {
+                    showTemporaryMessage("Tu es persévérant(e) ! 😊");
+                }
+                
+                if (attemptCount === 10) {
+                    showTemporaryMessage("Le bouton 'OUI' attend juste là... ❤️");
+                }
+                
+                if (attemptCount === 15) {
+                    showTemporaryMessage("Je crois que c'est un signe ! 😉");
+                }
+                
+                // Après 20 tentatives, forcer le bouton à être plus difficile
+                if (attemptCount > 20 && attemptCount % 5 === 0) {
+                    setTimeout(() => {
+                        if (!isEscaping) moveNoButton();
+                    }, 300);
+                }
+            }
+            
+            // Afficher un message temporaire
+            function showTemporaryMessage(text) {
+                const messageDiv = document.createElement('div');
+                messageDiv.textContent = text;
+                messageDiv.style.cssText = `
+                    position: fixed;
+                    top: 20%;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    background: rgba(255, 77, 109, 0.9);
+                    color: white;
+                    padding: 15px 25px;
+                    border-radius: 50px;
+                    z-index: 1000;
+                    font-weight: bold;
+                    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+                    animation: fadeIn 0.5s ease;
+                `;
+                
+                document.body.appendChild(messageDiv);
+                
+                setTimeout(() => {
+                    messageDiv.style.animation = 'fadeIn 0.5s ease reverse';
+                    setTimeout(() => {
+                        if (messageDiv.parentNode) {
+                            document.body.removeChild(messageDiv);
+                        }
+                    }, 500);
+                }, 2000);
+            }
+            
+            // Gestion des événements pour mobile et desktop
+            noButton.addEventListener('mouseover', moveNoButton);
+            
+            // Pour les écrans tactiles
+            noButton.addEventListener('touchstart', function(e) {
+                moveNoButton(e);
+                
+                // Vibrer si l'appareil le supporte (mobile)
+                if (navigator.vibrate) {
+                    navigator.vibrate(50);
+                }
+            });
+            
+            // Pour les clics (au cas où)
+            noButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                moveNoButton(e);
+                return false;
+            });
+            
+            // Action quand on clique sur "OUI"
+            yesButton.addEventListener('click', function() {
+                // Vibrer si l'appareil le supporte
+                if (navigator.vibrate) {
+                    navigator.vibrate([100, 50, 100]);
+                }
+                
+                // Afficher le message de succès
+                successMessage.style.display = 'block';
+                
+                // Ajouter des confettis de cœurs
+                createConfettiHearts();
+                
+                // Cacher les boutons
+                yesButton.style.display = 'none';
+                noButton.style.display = 'none';
+                
+                // Afficher un message de félicitations
+                setTimeout(() => {
+                    showTemporaryMessage("🎉 Merci Quentin ! Tu es le meilleur ! 🎉");
+                }, 500);
+            });
+            
+            // Pour les écrans tactiles sur le bouton OUI
+            yesButton.addEventListener('touchstart', function() {
+                if (navigator.vibrate) {
+                    navigator.vibrate(100);
+                }
+            });
+            
+            // Créer des confettis de cœurs pour la célébration
+            function createConfettiHearts() {
+                const confettiCount = isMobile ? 40 : 60;
+                
+                for (let i = 0; i < confettiCount; i++) {
+                    setTimeout(() => {
+                        const heart = document.createElement('div');
+                        heart.classList.add('heart');
+                        heart.innerHTML = '<i class="fas fa-heart"></i>';
+                        
+                        // Position aléatoire
+                        const left = Math.random() * 100;
+                        const animationDuration = 1 + Math.random() * 2;
+                        const fontSize = isMobile ? 15 + Math.random() * 20 : 20 + Math.random() * 25;
+                        
+                        // Couleurs aléatoires
+                        const colors = ['#ff4d6d', '#ff8fa3', '#ffb3c1', '#ffccd5', '#d63384', '#c2185b'];
+                        const color = colors[Math.floor(Math.random() * colors.length)];
+                        
+                        heart.style.left = `${left}%`;
+                        heart.style.fontSize = `${fontSize}px`;
+                        heart.style.color = color;
+                        heart.style.animationDuration = `${animationDuration}s`;
+                        heart.style.animationDelay = `${Math.random() * 0.3}s`;
+                        
+                        heartsContainer.appendChild(heart);
+                        
+                        // Supprimer après l'animation
+                        setTimeout(() => {
+                            if (heart.parentNode === heartsContainer) {
+                                heartsContainer.removeChild(heart);
+                            }
+                        }, animationDuration * 1000);
+                    }, i * 50);
+                }
+            }
+            
+            // Initialiser les cœurs flottants
+            createHearts();
+            
+            // Recréer des cœurs périodiquement
+            setInterval(createHearts, 8000);
+            
+            // Adapter le bouton NON à la taille de l'écran au chargement
+            window.addEventListener('resize', function() {
+                // Réinitialiser la position du bouton NON
+                noButton.style.left = '50%';
+                noButton.style.top = '120px';
+                noButton.style.transform = 'translateX(-50%)';
+            });
+        });
+    </script>
+</body>
+</html>
